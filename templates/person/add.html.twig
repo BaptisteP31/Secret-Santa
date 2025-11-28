@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+  <h1>Ajouter une personne</h1>
+  <form method="post">
+    <div class="mb-3">
+      <label class="form-label">Prénom</label>
+      <input name="firstname" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Nom</label>
+      <input name="lastname" class="form-control" required>
+    </div>
+    <button class="btn btn-primary">Ajouter</button>
+  </form>
+  <hr>
+  <h3>Personnes existantes</h3>
+  <ul>
+    {% for p in persons %}
+      <li>{{ p.firstname }} {{ p.lastname }} (ID: {{ p.id }})</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

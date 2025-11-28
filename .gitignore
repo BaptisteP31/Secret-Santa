@@ -1,0 +1,46 @@
+.DS_Store
+Thumbs.db
+
+# Composer
+/vendor/
+composer.phar
+
+# Environment
+.env
+.env.*
+.env.local
+.env.backup
+
+# Node
+/node_modules/
+
+# Logs and temporary files
+logs/
+tmp/
+*.log
+*.cache
+
+# IDEs
+/.idea/
+.vscode/
+*.iml
+
+# Build / distribution
+/build/
+/dist/
+
+# Docker and local overrides
+docker-compose.override.yml
+docker-compose.*.local.yml
+
+# Database files
+*.sqlite
+*.sql
+
+# PHPUnit
+.phpunit.result.cache
+
+# OS generated files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

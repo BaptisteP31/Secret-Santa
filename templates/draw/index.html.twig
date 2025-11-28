@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+  <h1>Tirage</h1>
+  <form method="post" action="/draw/run">
+    <p>Personnes inscrites: {{ persons|length }}</p>
+    <button class="btn btn-primary">Lancer le tirage</button>
+  </form>
+{% endblock %}

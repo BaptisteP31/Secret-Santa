@@ -1,0 +1,32 @@
+version: "3.8"
+services:
+  app:
+    build: ./docker/php
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html
+    environment:
+      - APACHE_RUN_USER=www-data
+      - APACHE_RUN_GROUP=www-data
+      - DB_HOST=db
+      - DB_NAME=secretsanta
+      - DB_USER=ssuser
+      - DB_PASS=sspass
+      - DB_PORT=3306
+    depends_on:
+      - db
+  db:
+    image: mariadb:10.11
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: secretsanta
+      MYSQL_USER: ssuser
+      MYSQL_PASSWORD: sspass
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+volumes:
+  db_data:

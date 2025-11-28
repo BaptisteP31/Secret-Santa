@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+  <h1>Résultats</h1>
+  {% if error is defined %}
+    <div class="alert alert-danger">{{ error }}</div>
+  {% else %}
+    <p>Tirage numéro {{ drawNumber }}</p>
+    <table class="table">
+      <thead><tr><th>Donneur</th><th>Reçoit</th></tr></thead>
+      <tbody>
+        {% for p in pairs %}
+          <tr><td>{{ p.giver.firstname }} {{ p.giver.lastname }}</td><td>{{ p.receiver.firstname }} {{ p.receiver.lastname }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endblock %}

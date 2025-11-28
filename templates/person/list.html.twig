@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+  <h1>Personnes</h1>
+  <a href="/persons/add" class="btn btn-success mb-3">Ajouter</a>
+  <table class="table">
+    <thead><tr><th>ID</th><th>Prénom</th><th>Nom</th><th></th></tr></thead>
+    <tbody>
+      {% for p in persons %}
+        <tr>
+          <td>{{ p.id }}</td>
+          <td>{{ p.firstname }}</td>
+          <td>{{ p.lastname }}</td>
+          <td>
+            <form method="post" action="/persons/delete" data-confirm="Supprimer cette personne ?">
+              <input type="hidden" name="id" value="{{ p.id }}">
+              <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

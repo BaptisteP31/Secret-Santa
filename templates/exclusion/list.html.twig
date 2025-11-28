@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+  <h1>Exclusions</h1>
+
+  {% if msg is defined and msg == 'not_added' %}
+    <div class="alert alert-warning">Exclusion non ajoutée (auto-exclusion ou doublon).</div>
+  {% endif %}
+
+  <h3>Ajouter une exclusion</h3>
+  <form method="post" action="/exclusions/add" class="row g-3 mb-4">
+    <div class="col-md-5">
+      <label class="form-label">Donneur</label>
+      <select name="person_id" class="form-select">
+        {% for p in persons %}
+          <option value="{{ p.id }}">{{ p.firstname }} {{ p.lastname }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-5">
+      <label class="form-label">Exclure (ne peut recevoir)</label>
+      <select name="excluded_person_id" class="form-select">
+        {% for p in persons %}
+          <option value="{{ p.id }}">{{ p.firstname }} {{ p.lastname }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2 align-self-end">
+      <button class="btn btn-primary">Ajouter</button>
+    </div>
+  </form>
+
+  <h3>Exclusions existantes</h3>
+  <table class="table">
+    <thead><tr><th>ID</th><th>Donneur</th><th>Exclu</th><th></th></tr></thead>
+    <tbody>
+      {% for e in exclusions %}
+        <tr>
+          <td>{{ e.id }}</td>
+          <td>{{ e.giver_firstname }} {{ e.giver_lastname }}</td>
+          <td>{{ e.excl_firstname }} {{ e.excl_lastname }}</td>
+          <td>
+            <form method="post" action="/exclusions/delete" data-confirm="Supprimer cette exclusion ?">
+              <input type="hidden" name="id" value="{{ e.id }}">
+              <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
